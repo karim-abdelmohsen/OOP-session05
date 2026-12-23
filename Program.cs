@@ -124,6 +124,20 @@ public class Program
         PrintAddresses(shipment1, shallow);
         Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallow.Destination)}");
         #endregion
+        #region Question(9)
+        /* Part 02 - Practical - 3. Deep Copy
+           Create a new Shipment and a new DeliveryAddress, so changing the copy
+           does not change the original.
+        */
+        DeliveryUtilities.PrintSystemTitle("Deep Copy");
+        shipment1.Destination.City = "Cairo";   // reset after the shallow copy demo
+        Shipment deep = shipment1.DeepCopy();
+        PrintAddresses(shipment1, deep);
+        Console.WriteLine("Changing copied shipment address...");
+        deep.Destination.City = "Giza";
+        PrintAddresses(shipment1, deep);
+        Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deep.Destination)}");
+        #endregion
 
 
 
