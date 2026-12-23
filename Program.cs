@@ -110,10 +110,28 @@ public class Program
         Shipment actualCopy = shipment1.CopyShipment();
         Console.WriteLine($"Actual Copy Is Same Object : {ReferenceEquals(shipment1, actualCopy)}");
         #endregion
+        #region Question(8)
+        /* Part 02 - Practical - 2. Shallow Copy
+           Use MemberwiseClone(). The shipments are different objects but they share
+           the same DeliveryAddress.
+        */
+        DeliveryUtilities.PrintSystemTitle("Shallow Copy");
+        Shipment shallow = shipment1.ShallowCopy();
+        Console.WriteLine($"Same Shipment Object : {ReferenceEquals(shipment1, shallow)}");
+        PrintAddresses(shipment1, shallow);
+        Console.WriteLine("Changing copied shipment address...");
+        shallow.Destination.City = "Giza";
+        PrintAddresses(shipment1, shallow);
+        Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallow.Destination)}");
+        #endregion
 
 
 
 
     }
-
+    private static void PrintAddresses(Shipment original, Shipment copy)
+    {
+        Console.WriteLine($"Original Shipment Address : {original.Destination.City}");
+        Console.WriteLine($"Copied Shipment Address   : {copy.Destination.City}\n");
+    }
 } 
