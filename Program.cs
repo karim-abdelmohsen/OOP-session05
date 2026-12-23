@@ -138,6 +138,16 @@ public class Program
         PrintAddresses(shipment1, deep);
         Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deep.Destination)}");
         #endregion
+        #region Question(10)
+        /* Part 02 - Practical - 9, 10. Partial Class and Partial Method
+           Shipment is split into several files. OnTrackingStatusChanged is declared in
+           Shipment.Tracking.cs and implemented in Shipment.Notifications.cs.
+        */
+        DeliveryUtilities.PrintSystemTitle("Tracking Status");
+        shipment1.UpdateTrackingStatus("In Transit");
+        express.UpdateTrackingStatus("Out For Delivery");
+        international.UpdateTrackingStatus("Delivered");
+        #endregion
 
 
 
