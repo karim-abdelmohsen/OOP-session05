@@ -159,10 +159,17 @@ public class Program
         Console.WriteLine($"\n{shipment1.TrackingCode} Is Delivered : {shipment1.IsDelivered()}");
         Console.WriteLine($"{international.TrackingCode} Is Delivered : {international.IsDelivered()}");
         #endregion
-
-
-
-
+        #region Question(12)
+        /* Part 02 - Practical - 7. Static Class
+           Use DeliveryUtilities instead of repeating the separator and title code.
+        */
+        DeliveryUtilities.PrintSystemTitle("Static Utilities");
+        DeliveryUtilities.PrintSeparator('-');
+        Console.WriteLine("Delivery Center");
+        DeliveryUtilities.PrintSeparator('-');
+        Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+        #endregion
+        DeliveryUtilities.PrintSystemTitle("Assignment Completed");
     }
     private static void PrintAddresses(Shipment original, Shipment copy)
     {
