@@ -41,16 +41,28 @@ public static class Assignment05
            c) What is a static constructor, and when is it executed?
            d) What is a static class? Can you create an object from it?
         */
-        a) A static field belongs to the class: one value shared by all objects.
-           An instance field has a separate value in every object.
+        //a) A static field belongs to the class: one value shared by all objects.
+        //   An instance field has a separate value in every object.
 
-        b) A method that belongs to the class and is called by the class name.
-            It can NOT access instance members directly, it needs an object reference.
-         c) A constructor that initializes static data.It runs automatically, once,
-            before the first object is created or any static member is used.
-         d) A class that contains only static members.NO, you can't create an object.
+        //b) A method that belongs to the class and is called by the class name.
+        //    It can NOT access instance members directly, it needs an object reference.
+        // c) A constructor that initializes static data.It runs automatically, once,
+        //    before the first object is created or any static member is used.
+        // d) A class that contains only static members.NO, you can't create an object.
         #endregion
-
+        #region Question(4)
+        /* Part 01 - Theoretical - Q4 Extension Methods
+           a) What is an Extension Method?
+           b) What keyword must be used in the first parameter?
+           c) Where must it be declared?
+           d) Can it access private members of the class it extends?
+        */
+        a) A static method that is called as if it were an instance method of a type,
+            without changing that type's source code.
+         b) this
+         c) Inside a non - generic, non-nested static class.
+         d) No.It can only use the members that are accessible from outside the class.
+        #endregion
 
 
 
