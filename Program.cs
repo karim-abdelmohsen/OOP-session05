@@ -1,11 +1,10 @@
-﻿using System;
+﻿namespace SmartDeliverySystem;
 
-namespace SmartDeliverySystem;
-
-public static class Assignment05
+public class Program
 {
-    public static void Run()
+    public static void Main(string[] args)
     {
+
         #region Question(1)
         /* Part 01 - Theoretical - Q1 Object Copying
            a) What happens when you assign one object variable to another?
@@ -70,14 +69,34 @@ public static class Assignment05
            c) What is a Partial Method?
            d) What happens if a declared partial method has no implementation?
         */
-        a) A class whose definition is split into parts that the compiler merges.
-        b) To organize a large class by responsibility, let team members work on
-           different files, and separate generated code from handwritten code.
-        c) A method declared in one part of a partial class and optionally
-           implemented in another part.
-        d) For a classic partial method(void, no access modifier), the compiler
-            removes the declaration and all calls to it, with no error.
-            Partial methods with an access modifier must have an implementation.
+        //a) A class whose definition is split into parts that the compiler merges.
+        //b) To organize a large class by responsibility, let team members work on
+        //   different files, and separate generated code from handwritten code.
+        //c) A method declared in one part of a partial class and optionally
+        //   implemented in another part.
+        //d) For a classic partial method(void, no access modifier), the compiler
+        //    removes the declaration and all calls to it, with no error.
+        //    Partial methods with an access modifier must have an implementation.
+        #endregion
+        DeliveryUtilities.PrintSystemTitle();
+        // First use of Shipment -> the static constructor runs automatically here
+        Shipment.GetTotalShipmentsCreated();
+
+        #region Question(6)
+        /* Part 02 - Practical - 4, 5, 6. Static Field, Static Constructor, Static Method
+           Count every created shipment in TotalShipmentsCreated, initialize it in a
+           static constructor, and read it using GetTotalShipmentsCreated().
+        */
+        DeliveryUtilities.PrintSystemTitle("Creating Shipments...");
+        Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+        Console.WriteLine("Standard Shipment Created");
+        Shipment express = new ExpressShipment("SH002", "Phone", 2, 60, new DeliveryAddress("Cairo", "Tahrir Street", 15), 30);
+        Console.WriteLine("Express Shipment Created");
+        // Check: match these arguments with your InternationalShipment constructor
+        Shipment international = new InternationalShipment("SH003", "Camera", 8, 120, new DeliveryAddress("Cairo", "Tahrir Street", 15), "Germany", 50);
+        Console.WriteLine("International Shipment Created");
+        // Copies made by MemberwiseClone don't call a constructor, so they are not counted
+        Console.WriteLine($"\nTotal Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
         #endregion
 
 

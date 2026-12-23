@@ -17,7 +17,7 @@ public abstract partial class Shipment
 
     public static int GetTotalShipmentsCreated()
     {
-        return TotalShipmentsCreated;
+        return TotalShipmentsCreated++;
     }
 
     // New object, but reference members (Destination) are shared
