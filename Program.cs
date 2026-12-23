@@ -57,11 +57,27 @@ public static class Assignment05
            c) Where must it be declared?
            d) Can it access private members of the class it extends?
         */
-        a) A static method that is called as if it were an instance method of a type,
-            without changing that type's source code.
-         b) this
-         c) Inside a non - generic, non-nested static class.
-         d) No.It can only use the members that are accessible from outside the class.
+        //a) A static method that is called as if it were an instance method of a type,
+        //    without changing that type's source code.
+        // b) this
+        // c) Inside a non - generic, non-nested static class.
+        // d) No.It can only use the members that are accessible from outside the class.
+        #endregion
+        #region Question(5)
+        /* Part 01 - Theoretical - Q5 Partial Classes and Partial Methods
+           a) What is a Partial Class?
+           b) Why would a developer split one class into multiple files?
+           c) What is a Partial Method?
+           d) What happens if a declared partial method has no implementation?
+        */
+        a) A class whose definition is split into parts that the compiler merges.
+        b) To organize a large class by responsibility, let team members work on
+           different files, and separate generated code from handwritten code.
+        c) A method declared in one part of a partial class and optionally
+           implemented in another part.
+        d) For a classic partial method(void, no access modifier), the compiler
+            removes the declaration and all calls to it, with no error.
+            Partial methods with an access modifier must have an implementation.
         #endregion
 
 
