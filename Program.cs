@@ -26,13 +26,29 @@ public static class Assignment05
            d) What happens to reference-type members in a Deep Copy?
            e) Give one situation where Deep Copy would be safer.
         */
-        a) A new object whose fields are copied as they are from the original.
-         b) A new object where the referenced objects are also copied.
-         c) Only their references are copied, so both objects share them.
-         d) New objects are created for them, so each copy is independent.
-            (Immutable types like string can be shared safely.)
-         e) Duplicating a shipment to send it to another city: changing the new
-            address must not change the original shipment's address.
+        //a) A new object whose fields are copied as they are from the original.
+        // b) A new object where the referenced objects are also copied.
+        // c) Only their references are copied, so both objects share them.
+        // d) New objects are created for them, so each copy is independent.
+        //    (Immutable types like string can be shared safely.)
+        // e) Duplicating a shipment to send it to another city: changing the new
+        //    address must not change the original shipment's address.
+        #endregion
+        #region Question(3)
+        /* Part 01 - Theoretical - Q3 Static Members
+           a) What is a static field, and how is it different from an instance field?
+           b) What is a static method? Can it directly access instance members?
+           c) What is a static constructor, and when is it executed?
+           d) What is a static class? Can you create an object from it?
+        */
+        a) A static field belongs to the class: one value shared by all objects.
+           An instance field has a separate value in every object.
+
+        b) A method that belongs to the class and is called by the class name.
+            It can NOT access instance members directly, it needs an object reference.
+         c) A constructor that initializes static data.It runs automatically, once,
+            before the first object is created or any static member is used.
+         d) A class that contains only static members.NO, you can't create an object.
         #endregion
 
 
