@@ -81,7 +81,6 @@ public class Program
         DeliveryUtilities.PrintSystemTitle();
         // First use of Shipment -> the static constructor runs automatically here
         Shipment.GetTotalShipmentsCreated();
-
         #region Question(6)
         /* Part 02 - Practical - 4, 5, 6. Static Field, Static Constructor, Static Method
            Count every created shipment in TotalShipmentsCreated, initialize it in a
@@ -97,6 +96,19 @@ public class Program
         Console.WriteLine("International Shipment Created");
         // Copies made by MemberwiseClone don't call a constructor, so they are not counted
         Console.WriteLine($"\nTotal Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+        #endregion
+        #region Question(7)
+        /* Part 02 - Practical - 1. Object Copying
+           Create CopyShipment() and demonstrate the difference between assigning
+           one object variable to another and creating an actual copy.
+        */
+        DeliveryUtilities.PrintSystemTitle("Object Copying");
+        Shipment shipment2 = shipment1;
+        Console.WriteLine($"Original Shipment : {shipment1.TrackingCode}");
+        Console.WriteLine($"Assigned Shipment : {shipment2.TrackingCode}");
+        Console.WriteLine($"Same Object : {ReferenceEquals(shipment1, shipment2)}");
+        Shipment actualCopy = shipment1.CopyShipment();
+        Console.WriteLine($"Actual Copy Is Same Object : {ReferenceEquals(shipment1, actualCopy)}");
         #endregion
 
 
