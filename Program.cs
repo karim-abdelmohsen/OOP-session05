@@ -148,6 +148,17 @@ public class Program
         express.UpdateTrackingStatus("Out For Delivery");
         international.UpdateTrackingStatus("Delivered");
         #endregion
+        #region Question(11)
+        /* Part 02 - Practical - 8. Extension Methods
+           Add GetSummary() and IsDelivered() in the static class ShipmentExtensions.
+        */
+        DeliveryUtilities.PrintSystemTitle("Extension Methods");
+        Console.WriteLine(shipment1.GetSummary());
+        Console.WriteLine(express.GetSummary());
+        Console.WriteLine(international.GetSummary());
+        Console.WriteLine($"\n{shipment1.TrackingCode} Is Delivered : {shipment1.IsDelivered()}");
+        Console.WriteLine($"{international.TrackingCode} Is Delivered : {international.IsDelivered()}");
+        #endregion
 
 
 
